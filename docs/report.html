@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Agent Doctor · Workspace report</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light dark;
+        --ink: #142b3f;
+        --sub: #506174;
+        --line: #d8e1e7;
+        --paper: #fff;
+        --panel: #f3f7fa;
+        --green: #00765f;
+        --amber: #915207;
+        --bar: #4259b6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #eef6ff;
+          --sub: #b0c0cf;
+          --line: #354356;
+          --panel: #19273a;
+          --paper: #101c2a;
+          --green: #62e6c0;
+          --amber: #ffce88;
+          --bar: #9daefc;
+        }
+      }
+      body {
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        color: var(--ink);
+        margin: 0;
+        background: var(--paper);
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(94%, 1000px);
+        margin: 24px auto 44px;
+      }
+      header,
+      .toolbar,
+      .legend,
+      .metrics,
+      .chart,
+      summary,
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 18px;
+        color: var(--sub);
+      }
+      .brand {
+        font-weight: 750;
+        color: var(--ink);
+        font-size: 18px;
+        letter-spacing: -0.5px;
+      }
+      h1 {
+        font-size: clamp(26px, 4vw, 36px);
+        letter-spacing: -1.2px;
+        margin: 24px 0 12px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0;
+        letter-spacing: -0.45px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      .metrics {
+        gap: 24px;
+        margin: 0 0 24px;
+        flex-wrap: wrap;
+      }
+      .metrics strong {
+        font-size: 22px;
+        margin-right: 5px;
+        color: var(--ink);
+      }
+      .metrics span,
+      .legend,
+      small,
+      footer,
+      #result {
+        color: var(--sub);
+      }
+      .context {
+        background: var(--panel);
+        padding: 18px 22px;
+        border-radius: 14px;
+        margin-bottom: 28px;
+      }
+      .legend {
+        margin: 5px 0 16px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      .legend span:before {
+        content: "";
+        display: inline-block;
+        background: var(--green);
+        border-radius: 2px;
+        width: 10px;
+        height: 10px;
+        margin-right: 6px;
+      }
+      .legend span.extra:before {
+        background: var(--bar);
+      }
+      .chart {
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .chart strong {
+        width: 28%;
+        overflow-wrap: anywhere;
+        font-weight: 600;
+      }
+      .chart span {
+        min-width: 125px;
+        text-align: right;
+      }
+      .track {
+        display: flex;
+        flex: 1;
+        background: var(--line);
+        height: 13px;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .track i {
+        background: var(--green);
+      }
+      .track b {
+        background: var(--bar);
+      }
+      .toolbar {
+        margin: 14px 0;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      input,
+      select {
+        border-radius: 8px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+        min-height: 44px;
+        max-width: 100%;
+      }
+      input {
+        flex: 1;
+        min-width: 130px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--bar);
+        outline-offset: 2px;
+      }
+      select,
+      summary {
+        cursor: pointer;
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        padding: 15px 5px;
+        list-style: none;
+        transition: box-shadow 0.18s;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:hover,
+      details[open] summary {
+        background: var(--panel);
+        box-shadow: inset 3px 0 var(--green);
+      }
+      summary:before {
+        content: "";
+        height: 7px;
+        width: 7px;
+        border: solid var(--sub);
+        border-width: 0 2px 2px 0;
+        transform: rotate(-45deg);
+        margin: 0 8px 0 4px;
+      }
+      details[open] summary:before {
+        transform: rotate(45deg);
+      }
+      .title {
+        flex: 1;
+        font-weight: 650;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      small {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .status {
+        font-weight: 600;
+        color: var(--amber);
+        width: 140px;
+      }
+      .pass {
+        color: var(--green);
+      }
+      summary span:nth-last-child(-n + 2) {
+        width: 77px;
+        text-align: right;
+      }
+      section {
+        padding: 4px 16px 12px 34px;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      footer,
+      #result {
+        font-size: 13px;
+        margin: 16px 0 6px;
+      }
+      @media (max-width: 650px) {
+        main {
+          width: 92%;
+        }
+        .metrics {
+          gap: 10px 18px;
+          font-size: 13px;
+        }
+        .metrics strong {
+          font-size: 18px;
+        }
+        .toolbar input {
+          flex-basis: 100%;
+        }
+        .toolbar select {
+          flex: 1;
+          min-width: 0;
+          font-size: 14px;
+        }
+        .chart {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 5px;
+        }
+        .chart strong {
+          width: auto;
+        }
+        .chart span {
+          min-width: 0;
+        }
+        .track {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        .context {
+          padding: 14px;
+        }
+        summary {
+          display: grid;
+          gap: 6px;
+          grid-template-columns: 20px 1fr auto auto;
+        }
+        .title {
+          grid-column: 2/-1;
+        }
+        .status {
+          grid-column: 2;
+          width: auto;
+          font-size: 13px;
+        }
+        summary span:nth-last-child(-n + 2) {
+          width: auto;
+          font-size: 13px;
+        }
+        section {
+          padding: 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        summary {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg aria-hidden="true" width="34" height="34" viewBox="0 0 128 128">
+            <rect width="128" height="128" rx="30" fill="#101d2d" />
+            <g
+              fill="none"
+              stroke="#62e6c0"
+              stroke-width="8"
+              stroke-linecap="round"
+            >
+              <path
+                d="M32 25H20v21a31 31 0 0062 0V25H70M51 77v5a25 25 0 0050 0V65"
+              />
+              <circle cx="101" cy="55" r="10" />
+              <path stroke="#fff" d="m37 39 10 8-10 8m16 0h11" />
+            </g></svg
+          >Agent Doctor
+        </div>
+        <small>{{date}} · UTC</small>
+      </header>
+      <h1>Workspace report</h1>
+      <div class="metrics">
+        <span><strong>{{count}}</strong> Projects</span
+        ><span><strong>{{scored}}</strong> Scored</span
+        ><span><strong>{{missing}}</strong> Unscored</span>
+      </div>
+      <div class="context" id="context">
+        <h2>Estimated tokens</h2>
+        <div class="legend"><span>Instruction files</span></div>
+        {{charts}}
+        <small
+          >Repository totals. Referenced documents may be read
+          separately.</small
+        >
+      </div>
+      <h2>Project checks</h2>
+      <div class="toolbar">
+        <input
+          type="search"
+          id="search"
+          aria-label="Filter by project or stack"
+          placeholder="Find a project or stack"
+        />
+        <select id="filter" aria-label="Filter status">
+          <option value="">All statuses</option>
+          <option value="pass">Passed</option>
+          <option value="review">Review</option>
+          <option value="unscored">Unscored</option>
+        </select>
+        <select id="sort" aria-label="Sort projects">
+          <option value="name">Name A–Z</option>
+          <option value="score">Highest score</option>
+          <option value="tokens">Most tokens</option>
+        </select>
+      </div>
+      <p id="result" role="status"></p>
+      <div id="projects">{{projects}}</div>
+      <footer>
+        Scores reflect static checks. Projects without a usable guide are
+        unscored. Select any row to see evidence.
+      </footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const projects = byId("projects"),
+        rows = [...projects.children];
+      if (!document.querySelector(".chart")) byId("context").hidden = true;
+      function update() {
+        const query = byId("search").value.trim().toLowerCase(),
+          filter = byId("filter").value,
+          sort = byId("sort").value;
+        let count = 0;
+        rows.sort(
+          (a, b) =>
+            (sort === "name"
+              ? 0
+              : Number(b.dataset[sort]) - Number(a.dataset[sort])) ||
+            a.dataset.name.localeCompare(b.dataset.name),
+        );
+        for (const row of rows) {
+          row.hidden = !!(
+            (filter && row.dataset.state !== filter) ||
+            !row
+              .querySelector(".title")
+              .textContent.toLowerCase()
+              .includes(query)
+          );
+          if (!row.hidden) count++;
+          projects.append(row);
+        }
+        byId("result").textContent = count
+          ? count + " of " + rows.length + " projects"
+          : "No matches. Try another name or status.";
+      }
+      for (const key of ["search", "filter", "sort"])
+        byId(key).addEventListener("input", update);
+      update();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+.env*
+*.tgz
+*.log
+
+reports/
+
+.playwright-cli/
+output/playwright/

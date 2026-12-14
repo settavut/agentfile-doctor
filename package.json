@@ -1,0 +1,69 @@
+{
+  "name": "agentfile-doctor",
+  "version": "0.5.0",
+  "description": "Check coding agent instructions against real project scripts, links and MCP configurations.",
+  "type": "module",
+  "license": "MIT",
+  "author": "settavut",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/settavut/agentfile-doctor.git"
+  },
+  "homepage": "https://github.com/settavut/agentfile-doctor#readme",
+  "bugs": {
+    "url": "https://github.com/settavut/agentfile-doctor/issues"
+  },
+  "keywords": [
+    "agent-doctor",
+    "agents.md",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "copilot",
+    "cursor",
+    "gemini",
+    "github-action",
+    "mcp",
+    "lint",
+    "cli"
+  ],
+  "bin": {
+    "agentfile-doctor": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs/demo.gif",
+    "docs/agent-doctor.png",
+    "docs/agent-doctor.svg",
+    "docs/report.html",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check": "npm test && npm run format:check && node dist/cli.js --strict",
+    "demo": "npm run build && node test/demo.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "mdast-util-from-markdown": "^2.1.0",
+    "minimatch": "^11.0.13",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^22.20.8",
+    "prettier": "3.10.2",
+    "typescript": "~5.9.3"
+  }
+}

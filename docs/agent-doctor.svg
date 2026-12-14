@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">Agent Doctor — terminal prompt inside a stethoscope</title>
+  <rect width="128" height="128" rx="30" fill="#101d2d"/>
+  <g fill="none" stroke="#62e6c0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 25h-2a9 9 0 0 0-9 9v12a31 31 0 0 0 62 0V34a9 9 0 0 0-9-9h-2"/>
+    <path d="M51 77v5a25 25 0 0 0 50 0V65"/>
+    <circle cx="101" cy="55" r="10" fill="#101d2d"/>
+  </g>
+  <g fill="#eef7ff">
+    <rect x="28" y="18" width="10" height="14" rx="5"/>
+    <rect x="64" y="18" width="10" height="14" rx="5"/>
+    <circle cx="101" cy="55" r="3.5"/>
+  </g>
+  <path d="m37 39 10 8-10 8m16 0h11" stroke="#eef7ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -1,0 +1,137 @@
+name: "Agent Doctor"
+description: "Audit coding agent instructions, links, scripts, and MCP configs locally."
+branding:
+  icon: "activity"
+  color: "green"
+
+inputs:
+  path:
+    description: "Project directory to audit."
+    default: "."
+  strict:
+    description: "Fail on warnings as well as errors."
+    default: "false"
+  deep:
+    description: "Trace additional Markdown references."
+    default: "false"
+  baseline:
+    description: "Optional path to a baseline JSON report. Only new findings affect the exit code."
+    default: ""
+  max-tokens:
+    description: "Optional per-file token budget override. Defaults to the CLI budget of 8000."
+    default: ""
+  github-annotations:
+    description: "Emit GitHub Actions annotations for active findings."
+    default: "true"
+  node-version:
+    description: "Node.js version to use. Requires 22 or later."
+    default: "22"
+
+outputs:
+  score:
+    description: "Health score from 0 to 100, or unscored when no instructions were found."
+    value: ${{ steps.audit.outputs.score }}
+  errors:
+    description: "Number of active error findings."
+    value: ${{ steps.audit.outputs.errors }}
+  warnings:
+    description: "Number of active warning findings."
+    value: ${{ steps.audit.outputs.warnings }}
+  exit-code:
+    description: "CLI exit code: 0 passed, 1 failed checks, 2 usage or filesystem error."
+    value: ${{ steps.audit.outputs.exit-code }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Build Agent Doctor
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        if [ -f "$ACTION_PATH/dist/cli.js" ]; then
+          echo "Using the prebuilt CLI in $ACTION_PATH/dist."
+        else
+          cd "$ACTION_PATH"
+          npm ci --ignore-scripts
+          npm run build
+        fi
+
+    - name: Audit agent instructions
+      id: audit
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_DEEP: ${{ inputs.deep }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_MAX_TOKENS: ${{ inputs.max-tokens }}
+        INPUT_GITHUB_ANNOTATIONS: ${{ inputs.github-annotations }}
+      # Inputs arrive through the environment only. Nothing typed by the caller
+      # is interpolated into this script.
+      run: |
+        node -e '
+          const { spawnSync } = require("node:child_process");
+          const { appendFileSync } = require("node:fs");
+          const { join } = require("node:path");
+          const cli = join(process.env.ACTION_PATH, "dist", "cli.js");
+          const enabled = (value) => value === "true";
+          const args = [process.env.INPUT_PATH || "."];
+          if (enabled(process.env.INPUT_STRICT)) args.push("--strict");
+          if (enabled(process.env.INPUT_DEEP)) args.push("--deep");
+          if (process.env.INPUT_BASELINE)
+            args.push("--baseline", process.env.INPUT_BASELINE);
+          if (process.env.INPUT_MAX_TOKENS)
+            args.push("--max-tokens", process.env.INPUT_MAX_TOKENS);
+          const audit = (flags, options) =>
+            spawnSync(process.execPath, [cli, ...args, ...flags], options);
+          const save = (score, errors, warnings, code) => {
+            if (!process.env.GITHUB_OUTPUT) return;
+            appendFileSync(
+              process.env.GITHUB_OUTPUT,
+              `score=${score}\nerrors=${errors}\nwarnings=${warnings}\nexit-code=${code}\n`,
+            );
+          };
+          const fail = (result) => {
+            process.stderr.write(
+              result.stderr ||
+                "agentfile-doctor: could not read the audit report.\n",
+            );
+            save("unscored", 0, 0, 2);
+            process.exit(2);
+          };
+          const json = audit(["--json"], {
+            encoding: "utf8",
+            maxBuffer: 64 * 1024 * 1024,
+          });
+          if (json.status !== 0 && json.status !== 1) fail(json);
+          let report;
+          try {
+            report = JSON.parse(json.stdout);
+          } catch {}
+          if (!report || typeof report !== "object") fail(json);
+          const active = report.baseline?.newFindings ?? report.findings;
+          const count = (severity) =>
+            active.filter((f) => f.severity === severity).length;
+          const display = audit(
+            process.env.INPUT_GITHUB_ANNOTATIONS === "false" ? [] : ["--github"],
+            { stdio: "inherit" },
+          );
+          if (display.status !== 0 && display.status !== 1) {
+            save("unscored", 0, 0, 2);
+            process.exit(2);
+          }
+          save(
+            report.score ?? "unscored",
+            count("error"),
+            count("warning"),
+            display.status,
+          );
+          process.exit(display.status);
+        '

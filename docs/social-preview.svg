@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Doctor — Catch stale instructions before a coding agent follows them</title>
+  <desc id="desc">GitHub social preview banner for Agent Doctor showing the stethoscope terminal icon, tagline, supported agents, and a terminal audit preview.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1523"/>
+      <stop offset="55%" stop-color="#101d2d"/>
+      <stop offset="100%" stop-color="#13293d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#62e6c0" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#62e6c0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1724"/>
+      <stop offset="100%" stop-color="#09111b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- Subtle dot grid -->
+  <g fill="#62e6c0" opacity="0.09">
+    <circle cx="80" cy="72" r="2"/><circle cx="120" cy="72" r="2"/><circle cx="160" cy="72" r="2"/>
+    <circle cx="80" cy="112" r="2"/><circle cx="120" cy="112" r="2"/><circle cx="160" cy="112" r="2"/>
+    <circle cx="1120" cy="528" r="2"/><circle cx="1160" cy="528" r="2"/><circle cx="1200" cy="528" r="2"/>
+    <circle cx="1120" cy="568" r="2"/><circle cx="1160" cy="568" r="2"/><circle cx="1200" cy="568" r="2"/>
+  </g>
+
+  <!-- Left column: Brand & Value Prop -->
+  <g transform="translate(88, 124)">
+    <!-- Logo badge -->
+    <rect width="84" height="84" rx="20" fill="#132539" stroke="#62e6c0" stroke-opacity="0.35" stroke-width="2"/>
+    <g transform="scale(0.65625)">
+      <g fill="none" stroke="#62e6c0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M31 25h-2a9 9 0 0 0-9 9v12a31 31 0 0 0 62 0V34a9 9 0 0 0-9-9h-2"/>
+        <path d="M51 77v5a25 25 0 0 0 50 0V65"/>
+        <circle cx="101" cy="55" r="10" fill="#132539"/>
+      </g>
+      <g fill="#eef7ff">
+        <rect x="28" y="18" width="10" height="14" rx="5"/>
+        <rect x="64" y="18" width="10" height="14" rx="5"/>
+        <circle cx="101" cy="55" r="3.5"/>
+      </g>
+      <path d="m37 39 10 8-10 8m16 0h11" stroke="#eef7ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+
+    <text x="108" y="39" fill="#62e6c0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="600" letter-spacing="1.2">AGENTFILE-DOCTOR</text>
+    <text x="106" y="80" fill="#eef7ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8">Agent Doctor</text>
+
+    <text x="0" y="148" fill="#d7e6f5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="500">Catch stale instructions before</text>
+    <text x="0" y="186" fill="#d7e6f5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="500">a coding agent follows them.</text>
+
+    <text x="0" y="242" fill="#92adc7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19">Lint scripts, local links, MCP drift, token budgets,</text>
+    <text x="0" y="270" fill="#92adc7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19">and conflicting rules across every agent profile.</text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 310)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600">
+      <rect x="0" y="0" width="166" height="36" rx="18" fill="#142d3e" stroke="#62e6c0" stroke-opacity="0.4"/>
+      <text x="83" y="23" fill="#62e6c0" text-anchor="middle">Local &amp; Read-Only</text>
+
+      <rect x="180" y="0" width="124" height="36" rx="18" fill="#142d3e" stroke="#62e6c0" stroke-opacity="0.4"/>
+      <text x="242" y="23" fill="#62e6c0" text-anchor="middle">No API Key</text>
+
+      <rect x="318" y="0" width="136" height="36" rx="18" fill="#142d3e" stroke="#62e6c0" stroke-opacity="0.4"/>
+      <text x="386" y="23" fill="#62e6c0" text-anchor="middle">Node.js 22+</text>
+    </g>
+
+    <!-- Supported agents row -->
+    <text x="0" y="392" fill="#7c98b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500">Codex · Claude Code · Gemini CLI · Cursor · GitHub Copilot</text>
+  </g>
+
+  <!-- Right column: Terminal audit card -->
+  <g transform="translate(650, 112)">
+    <rect width="542" height="416" rx="18" fill="url(#card)" stroke="#2a435c" stroke-width="1.5"/>
+    <!-- Window bar -->
+    <path d="M18 0h506a18 18 0 0 1 18 18v30H0V18A18 18 0 0 1 18 0z" fill="#132234"/>
+    <circle cx="28" cy="24" r="6" fill="#ff5f56"/>
+    <circle cx="48" cy="24" r="6" fill="#ffbd2e"/>
+    <circle cx="68" cy="24" r="6" fill="#27c93f"/>
+    <text x="271" y="29" fill="#8ea8c2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" text-anchor="middle">agentfile-doctor . --deep</text>
+
+    <!-- Terminal body -->
+    <g transform="translate(28, 82)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+      <text x="0" y="0" fill="#eef7ff" font-size="18" font-weight="700">Agent Doctor</text>
+      <rect x="150" y="-17" width="76" height="24" rx="6" fill="#3a2e16"/>
+      <text x="188" y="0" fill="#f5b942" font-size="15" font-weight="700" text-anchor="middle">80/100</text>
+
+      <text x="0" y="30" fill="#8ea8c2" font-size="13.5">3 instruction files · 2 MCP servers · ~1,420 tokens</text>
+      <text x="0" y="54" fill="#8ea8c2" font-size="13.5">Stack · Node.js, TypeScript, Rust, Docker</text>
+
+      <!-- Divider -->
+      <line x1="0" y1="74" x2="486" y2="74" stroke="#1e344b" stroke-width="1"/>
+
+      <!-- Diagnostics preview -->
+      <text x="0" y="104" fill="#62e6c0" font-size="13.5" font-weight="700">✓  AGENTS.md</text>
+      <text x="195" y="104" fill="#8ea8c2" font-size="13.5">scripts &amp; links verified</text>
+
+      <text x="0" y="132" fill="#62e6c0" font-size="13.5" font-weight="700">✓  .codex/config.toml</text>
+      <text x="195" y="132" fill="#8ea8c2" font-size="13.5">matches .mcp.json</text>
+
+      <text x="0" y="160" fill="#f5b942" font-size="13.5" font-weight="700">⚠  api/AGENTS.md:8</text>
+      <text x="195" y="160" fill="#d7e6f5" font-size="13.5">instruction-conflict</text>
+      <text x="24" y="182" fill="#8ea8c2" font-size="12.5">Conflicting rule for "use pnpm" (see AGENTS.md:4)</text>
+
+      <text x="0" y="214" fill="#ff6b6b" font-size="13.5" font-weight="700">✕  CLAUDE.md:14</text>
+      <text x="195" y="214" fill="#d7e6f5" font-size="13.5">missing-script</text>
+      <text x="24" y="236" fill="#8ea8c2" font-size="12.5">Script "test:unit" is missing from package.json</text>
+
+      <!-- Bottom status bar -->
+      <rect x="0" y="264" width="486" height="44" rx="10" fill="#102032" stroke="#1f3952"/>
+      <text x="16" y="291" fill="#62e6c0" font-size="13.5" font-weight="600">$ agentfile-doctor explain missing-script</text>
+    </g>
+  </g>
+</svg>
