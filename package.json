@@ -28,7 +28,7 @@
     "cli"
   ],
   "bin": {
-    "agentfile-doctor": "./dist/cli.js"
+    "agentfile-doctor": "dist/cli.js"
   },
   "files": [
     "dist",
