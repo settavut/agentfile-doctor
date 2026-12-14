@@ -1,0 +1,610 @@
+[
+  {
+    "repo": "morluto/rea",
+    "status": "guide",
+    "estimatedTokens": 3497,
+    "checked": 21,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "openclaw/openclaw",
+    "status": "guide",
+    "estimatedTokens": 2368,
+    "checked": 41,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "deepseek-ai/deepseek-harness",
+    "status": "guide",
+    "estimatedTokens": 4080,
+    "checked": 53,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "vuejs/vue",
+    "status": "absent"
+  },
+  {
+    "repo": "microsoft/vscode",
+    "status": "guide",
+    "estimatedTokens": 122,
+    "checked": 2,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "stablyai/orca",
+    "status": "guide",
+    "estimatedTokens": 1041,
+    "checked": 7,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "garrytan/gstack",
+    "status": "guide",
+    "estimatedTokens": 4680,
+    "checked": 7,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "yangshun/tech-interview-handbook",
+    "status": "guide",
+    "estimatedTokens": 1039,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "excalidraw/excalidraw",
+    "status": "guide",
+    "estimatedTokens": 548,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "shadcn-ui/ui",
+    "status": "absent"
+  },
+  {
+    "repo": "earendil-works/pi",
+    "status": "guide",
+    "estimatedTokens": 3799,
+    "checked": 5,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "paperclipai/paperclip",
+    "status": "guide",
+    "estimatedTokens": 2765,
+    "checked": 12,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "angular/angular",
+    "status": "guide",
+    "estimatedTokens": 558,
+    "checked": 3,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "status": "guide",
+    "estimatedTokens": 3806,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "OpenCut-app/OpenCut",
+    "status": "absent"
+  },
+  {
+    "repo": "pingdotgg/t3code",
+    "status": "guide",
+    "estimatedTokens": 4772,
+    "checked": 34,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "status": "absent"
+  },
+  {
+    "repo": "Egonex-AI/Understand-Anything",
+    "status": "absent"
+  },
+  {
+    "repo": "OpenHands/OpenHands",
+    "status": "guide",
+    "estimatedTokens": 2686,
+    "checked": 10,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "cheaper-inference/OmniRoute",
+    "status": "guide",
+    "estimatedTokens": 6634,
+    "checked": 4,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "storybookjs/storybook",
+    "status": "guide",
+    "estimatedTokens": 1126,
+    "checked": 15,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "mermaid-js/mermaid",
+    "status": "guide",
+    "estimatedTokens": 4750,
+    "checked": 17,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "ChatGPTNextWeb/NextChat",
+    "status": "absent"
+  },
+  {
+    "repo": "vitejs/vite",
+    "status": "absent"
+  },
+  {
+    "repo": "ruvnet/ruflo",
+    "status": "guide",
+    "estimatedTokens": 6142,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "hoppscotch/hoppscotch",
+    "status": "absent"
+  },
+  {
+    "repo": "colbymchenry/codegraph",
+    "status": "guide",
+    "estimatedTokens": 13735,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "coder/code-server",
+    "status": "absent"
+  },
+  {
+    "repo": "nestjs/nest",
+    "status": "absent"
+  },
+  {
+    "repo": "Fission-AI/OpenSpec",
+    "status": "empty"
+  },
+  {
+    "repo": "Eugeny/tabby",
+    "status": "absent"
+  },
+  {
+    "repo": "meta/docusaurus",
+    "status": "guide",
+    "estimatedTokens": 3415,
+    "checked": 9,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "upstash/context7",
+    "status": "absent"
+  },
+  {
+    "repo": "tashfeenahmed/freellmapi",
+    "status": "absent"
+  },
+  {
+    "repo": "marktext/marktext",
+    "status": "guide",
+    "estimatedTokens": 4371,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "socketio/socket.io",
+    "status": "absent"
+  },
+  {
+    "repo": "reduxjs/redux",
+    "status": "absent"
+  },
+  {
+    "repo": "nuxt/nuxt",
+    "status": "guide",
+    "estimatedTokens": 237,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "pmndrs/zustand",
+    "status": "absent"
+  },
+  {
+    "repo": "remix-run/react-router",
+    "status": "guide",
+    "estimatedTokens": 2030,
+    "checked": 1,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "TryGhost/Ghost",
+    "status": "guide",
+    "estimatedTokens": 1644,
+    "checked": 31,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "vuejs/core",
+    "status": "absent"
+  },
+  {
+    "repo": "expo/expo",
+    "status": "guide",
+    "estimatedTokens": 2451,
+    "checked": 16,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "ionic-team/ionic-framework",
+    "status": "absent"
+  },
+  {
+    "repo": "moeru-ai/airi",
+    "status": "guide",
+    "estimatedTokens": 5281,
+    "checked": 36,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "cypress-io/cypress",
+    "status": "guide",
+    "estimatedTokens": 7630,
+    "checked": 28,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "calcom/cal.diy",
+    "status": "guide",
+    "estimatedTokens": 2307,
+    "checked": 8,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "TanStack/query",
+    "status": "guide",
+    "estimatedTokens": 1062,
+    "checked": 3,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "slidevjs/slidev",
+    "status": "absent"
+  },
+  {
+    "repo": "pixijs/pixijs",
+    "status": "absent"
+  },
+  {
+    "repo": "type-challenges/type-challenges",
+    "status": "absent"
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "status": "guide",
+    "estimatedTokens": 4672,
+    "checked": 6,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "THU-MAIC/OpenMAIC",
+    "status": "guide",
+    "estimatedTokens": 824,
+    "checked": 2,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "typescript-cheatsheets/react",
+    "status": "absent"
+  },
+  {
+    "repo": "reactive-resume/reactive-resume",
+    "status": "guide",
+    "estimatedTokens": 3332,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "fastapi/full-stack-fastapi-template",
+    "status": "absent"
+  },
+  {
+    "repo": "payloadcms/payload",
+    "status": "guide",
+    "estimatedTokens": 1726,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "jestjs/jest",
+    "status": "absent"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "status": "absent"
+  },
+  {
+    "repo": "colinhacks/zod",
+    "status": "guide",
+    "estimatedTokens": 5508,
+    "checked": 2,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "babel/babel",
+    "status": "guide",
+    "estimatedTokens": 1779,
+    "checked": 4,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "vercel-labs/skills",
+    "status": "guide",
+    "estimatedTokens": 4866,
+    "checked": 2,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "lfnovo/open-notebook",
+    "status": "guide",
+    "estimatedTokens": 1031,
+    "checked": 15,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "tabler/tabler",
+    "status": "absent"
+  },
+  {
+    "repo": "nolimits4web/swiper",
+    "status": "absent"
+  },
+  {
+    "repo": "hexojs/hexo",
+    "status": "absent"
+  },
+  {
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "status": "guide",
+    "estimatedTokens": 5756,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "can1357/oh-my-pi",
+    "status": "guide",
+    "estimatedTokens": 7738,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "JCodesMore/ai-website-cloner-template",
+    "status": "guide",
+    "estimatedTokens": 791,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "trpc/trpc",
+    "status": "guide",
+    "estimatedTokens": 902,
+    "checked": 10,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "styled-components/styled-components",
+    "status": "guide",
+    "estimatedTokens": 9417,
+    "checked": 25,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "umami-software/umami",
+    "status": "absent"
+  },
+  {
+    "repo": "chakra-ui/chakra-ui",
+    "status": "absent"
+  },
+  {
+    "repo": "vadimdemedes/ink",
+    "status": "absent"
+  },
+  {
+    "repo": "xyflow/xyflow",
+    "status": "absent"
+  },
+  {
+    "repo": "ueberdosis/tiptap",
+    "status": "guide",
+    "estimatedTokens": 3092,
+    "checked": 9,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "CopilotKit/CopilotKit",
+    "status": "guide",
+    "estimatedTokens": 2525,
+    "checked": 10,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "ant-design/ant-design-pro",
+    "status": "symlink"
+  },
+  {
+    "repo": "musistudio/claude-code-router",
+    "status": "absent"
+  },
+  {
+    "repo": "ItzCrazyKns/Vane",
+    "status": "absent"
+  },
+  {
+    "repo": "anywhere-labs/dsh-desktop",
+    "status": "guide",
+    "estimatedTokens": 1954,
+    "checked": 1,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "solidjs/solid",
+    "status": "guide",
+    "estimatedTokens": 4215,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "typeorm/typeorm",
+    "status": "absent"
+  },
+  {
+    "repo": "motiondivision/motion",
+    "status": "guide",
+    "estimatedTokens": 318,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "meta/astryx",
+    "status": "guide",
+    "estimatedTokens": 4439,
+    "checked": 4,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "refinedev/refine",
+    "status": "absent"
+  },
+  {
+    "repo": "alan2207/bulletproof-react",
+    "status": "guide",
+    "estimatedTokens": 2291,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "lerna/lerna",
+    "status": "guide",
+    "estimatedTokens": 827,
+    "checked": 0,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "lissy93/web-check",
+    "status": "absent"
+  },
+  {
+    "repo": "pmndrs/react-three-fiber",
+    "status": "absent"
+  },
+  {
+    "repo": "garrytan/gbrain",
+    "status": "guide",
+    "estimatedTokens": 3605,
+    "checked": 62,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "pear-devs/pear-desktop",
+    "status": "absent"
+  },
+  {
+    "repo": "vbenjs/vue-vben-admin",
+    "status": "absent"
+  },
+  {
+    "repo": "Yeachan-Heo/oh-my-codex",
+    "status": "absent"
+  },
+  {
+    "repo": "remix-run/remix",
+    "status": "guide",
+    "estimatedTokens": 2700,
+    "checked": 1,
+    "skipped": 0,
+    "missingLines": []
+  },
+  {
+    "repo": "honojs/hono",
+    "status": "absent"
+  },
+  {
+    "repo": "mckaywrigley/chatbot-ui",
+    "status": "absent"
+  },
+  {
+    "repo": "immutable-js/immutable-js",
+    "status": "absent"
+  },
+  {
+    "repo": "floating-ui/floating-ui",
+    "status": "absent"
+  },
+  {
+    "repo": "refined-github/refined-github",
+    "status": "absent"
+  }
+]

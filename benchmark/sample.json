@@ -1,0 +1,402 @@
+[
+  {
+    "repo": "morluto/rea",
+    "sha": "8484551fbb1d00cafe77460425f727d003ccb4d3"
+  },
+  {
+    "repo": "openclaw/openclaw",
+    "sha": "f973153271d7bf2ffd89ea0e12ae2b1c232c708d"
+  },
+  {
+    "repo": "deepseek-ai/deepseek-harness",
+    "sha": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f"
+  },
+  {
+    "repo": "vuejs/vue",
+    "sha": "9e88707940088cb1f4cd7dd210c9168a50dc347c"
+  },
+  {
+    "repo": "microsoft/vscode",
+    "sha": "d27811d4dd8ae1d3feaedf61a55dc062b43ff3f5"
+  },
+  {
+    "repo": "stablyai/orca",
+    "sha": "77f8a66aa3f5b61bbee8946a2f9e25c5d4df9442"
+  },
+  {
+    "repo": "garrytan/gstack",
+    "sha": "c4ac0b61147bd2e93e478c548659531d586106ed"
+  },
+  {
+    "repo": "yangshun/tech-interview-handbook",
+    "sha": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59"
+  },
+  {
+    "repo": "excalidraw/excalidraw",
+    "sha": "3eeb6026bc7f25884491fbadc1941aaffe0ed104"
+  },
+  {
+    "repo": "shadcn-ui/ui",
+    "sha": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5"
+  },
+  {
+    "repo": "earendil-works/pi",
+    "sha": "4952f7374a992341b5afb37b4488e7ea59524251"
+  },
+  {
+    "repo": "paperclipai/paperclip",
+    "sha": "bb0db965ef7f9471b6508b2a5717ecca67e6f742"
+  },
+  {
+    "repo": "angular/angular",
+    "sha": "5dd2c450a1caaaadb11ccdb9b323b3f152883375"
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "sha": "8fd0248249797efec489c699a1a6840dcd54cae5"
+  },
+  {
+    "repo": "OpenCut-app/OpenCut",
+    "sha": "e668010778568641babef2cc40be4703ae6916d6"
+  },
+  {
+    "repo": "pingdotgg/t3code",
+    "sha": "4ed24071703851d546604ef4634a7ecd6e03aa87"
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "sha": "4a74dde2ee972de7f58548ac6f8b626ffc19f002"
+  },
+  {
+    "repo": "Egonex-AI/Understand-Anything",
+    "sha": "0d4ee57b5a517e674684ed7a14e027924878b1c2"
+  },
+  {
+    "repo": "OpenHands/OpenHands",
+    "sha": "11dbb8645bdbced35ba0d6e7b2e46daa6a17b87d"
+  },
+  {
+    "repo": "cheaper-inference/OmniRoute",
+    "sha": "e78369b51c62d2012dd5c6fdb946ad1da474b9c4"
+  },
+  {
+    "repo": "storybookjs/storybook",
+    "sha": "7ca48e7d1f673e5ff5727e381c2bc4ff27ae2504"
+  },
+  {
+    "repo": "mermaid-js/mermaid",
+    "sha": "e8a58490441a1424a50702bb32ab9a1dee5a4622"
+  },
+  {
+    "repo": "ChatGPTNextWeb/NextChat",
+    "sha": "1d3dc331512929a4b1d3e82354e72acce33b5c7a"
+  },
+  {
+    "repo": "vitejs/vite",
+    "sha": "c271288a5bde1c9231fd65d1ebc4ee38f1709c8f"
+  },
+  {
+    "repo": "ruvnet/ruflo",
+    "sha": "9c032d260830b225d9c75e995d664b1a8cdfe625"
+  },
+  {
+    "repo": "hoppscotch/hoppscotch",
+    "sha": "f690151d3f262c97305f87ddf141c6c39699b21e"
+  },
+  {
+    "repo": "colbymchenry/codegraph",
+    "sha": "6b9839fe13e62d8ea2836f49dbd043b0ef05b398"
+  },
+  {
+    "repo": "coder/code-server",
+    "sha": "89f2357a1bf611f3c3612b842b7b6495a36c1dfb"
+  },
+  {
+    "repo": "nestjs/nest",
+    "sha": "f939ae87fc4eaf736017c7a7386d8dcc953f1447"
+  },
+  {
+    "repo": "Fission-AI/OpenSpec",
+    "sha": "57be58912f2583fdfde82b32dd79ab3e7ad840b8"
+  },
+  {
+    "repo": "Eugeny/tabby",
+    "sha": "4f0654da4b95ed5b68a34abd09e15d268535c82d"
+  },
+  {
+    "repo": "meta/docusaurus",
+    "sha": "b8aafafdb7e5fc621926b8f409c928a2931af89b"
+  },
+  {
+    "repo": "upstash/context7",
+    "sha": "9ff8295b8bb4a2be626396ad502943d98c291dad"
+  },
+  {
+    "repo": "tashfeenahmed/freellmapi",
+    "sha": "dc8228cd45f498ffe37f20920af480207cc3745e"
+  },
+  {
+    "repo": "marktext/marktext",
+    "sha": "285d14d72eea79c3f223c48517670ac779bf9edc"
+  },
+  {
+    "repo": "socketio/socket.io",
+    "sha": "afb901fbb9a0300b0175acc3484ef430f01018c1"
+  },
+  {
+    "repo": "reduxjs/redux",
+    "sha": "ce8d8362218b43219437badba5ec23e3cfaa918e"
+  },
+  {
+    "repo": "nuxt/nuxt",
+    "sha": "7e93a89dcb0b0d9bdde19a0ec607c9298340645f"
+  },
+  {
+    "repo": "pmndrs/zustand",
+    "sha": "e76346b36c1e29e4de747996748fda3b22cda6d9"
+  },
+  {
+    "repo": "remix-run/react-router",
+    "sha": "4cdfbb95f7f7da12e19d945a1c2f521c4eb2d098"
+  },
+  {
+    "repo": "TryGhost/Ghost",
+    "sha": "00dddf7fadd8a0cec2c3179b7ec32ce4267a56a1"
+  },
+  {
+    "repo": "vuejs/core",
+    "sha": "c38f697f17840716c2ce6cdaba26ed7853b1c1e3"
+  },
+  {
+    "repo": "expo/expo",
+    "sha": "234417b97a1e64a7e3d9b87ef9cd4b6a2b9db9ab"
+  },
+  {
+    "repo": "ionic-team/ionic-framework",
+    "sha": "089e387711664a3a0591e1ea6374e884e407e9af"
+  },
+  {
+    "repo": "moeru-ai/airi",
+    "sha": "59d608738a648b9b5b1c188af962dc3b747846a9"
+  },
+  {
+    "repo": "cypress-io/cypress",
+    "sha": "d31329f1aa2f0510a6220c845a328c8df7ebf641"
+  },
+  {
+    "repo": "calcom/cal.diy",
+    "sha": "ae027bb70e694e2d2c44569f398d6cbcee0389b1"
+  },
+  {
+    "repo": "TanStack/query",
+    "sha": "d6d7b71140662bfc6e9f5c7ea75028a6e55f4f92"
+  },
+  {
+    "repo": "slidevjs/slidev",
+    "sha": "9e4e4dd315093abcd3067f409146c758b7712bba"
+  },
+  {
+    "repo": "pixijs/pixijs",
+    "sha": "279e1bbe570ed75f24371425715f4ec175f4f69f"
+  },
+  {
+    "repo": "type-challenges/type-challenges",
+    "sha": "91220864b0cbb84106c3b97e8d116316db2856e7"
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "sha": "e431522b4d414f09855f7e915a8396336e574f6f"
+  },
+  {
+    "repo": "THU-MAIC/OpenMAIC",
+    "sha": "b66823b552aada47b20a76325b9c3458df27ea3b"
+  },
+  {
+    "repo": "typescript-cheatsheets/react",
+    "sha": "c550e41b98f7ec20d993eb3c2acc4cbf6eac2e29"
+  },
+  {
+    "repo": "reactive-resume/reactive-resume",
+    "sha": "649d04bc5e832822f12f6603e1c0ca8187254ea3"
+  },
+  {
+    "repo": "fastapi/full-stack-fastapi-template",
+    "sha": "a79cf1cd4c4b3884b24a9361844726736ae423fb"
+  },
+  {
+    "repo": "payloadcms/payload",
+    "sha": "2781de5d215e2cc308cd7af4574f466ab8bfe5c9"
+  },
+  {
+    "repo": "jestjs/jest",
+    "sha": "a47fa649a8f20e79f7740d59941e2388cfe89a51"
+  },
+  {
+    "repo": "react-hook-form/react-hook-form",
+    "sha": "063d16566d286c7a56cf8fd087b1841c1bcf7005"
+  },
+  {
+    "repo": "colinhacks/zod",
+    "sha": "3202cedf255f9cb1df1b790ae481b8aa04009813"
+  },
+  {
+    "repo": "babel/babel",
+    "sha": "92ed1023fa6359f037dfcd5b6c96cf0c205ba1f1"
+  },
+  {
+    "repo": "vercel-labs/skills",
+    "sha": "5a6667828c196eb777dd1dc55189464b6f08a333"
+  },
+  {
+    "repo": "lfnovo/open-notebook",
+    "sha": "214788ab66734d9e17d30a3a6c851472eaf0b382"
+  },
+  {
+    "repo": "tabler/tabler",
+    "sha": "a41d3c304080bae45d859c16fef437d679669b7a"
+  },
+  {
+    "repo": "nolimits4web/swiper",
+    "sha": "5626b796ebadbefb67d1aaceb3a503e6188fed8e"
+  },
+  {
+    "repo": "hexojs/hexo",
+    "sha": "ea089252895bf579a0464c8832fb229a281e15ec"
+  },
+  {
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "sha": "a1ae209c28689111e35f71886a04f4ebf61d3188"
+  },
+  {
+    "repo": "can1357/oh-my-pi",
+    "sha": "f746e859995b45850c1d54bb7b1f6592b1949226"
+  },
+  {
+    "repo": "JCodesMore/ai-website-cloner-template",
+    "sha": "d0aa509f43e6f73a06ec391f88f8ab4c2a8aa79c"
+  },
+  {
+    "repo": "trpc/trpc",
+    "sha": "5f78df5dc8a689833d593c1fad25422e1b9914b0"
+  },
+  {
+    "repo": "styled-components/styled-components",
+    "sha": "2adbccb48ed970826ca6b496ab118968d81688c0"
+  },
+  {
+    "repo": "umami-software/umami",
+    "sha": "71b7be542490e6b7b342e4cf6873af592fbc1833"
+  },
+  {
+    "repo": "chakra-ui/chakra-ui",
+    "sha": "293136e2a890547e88bb65cf7b3edac71842dd07"
+  },
+  {
+    "repo": "vadimdemedes/ink",
+    "sha": "011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098"
+  },
+  {
+    "repo": "xyflow/xyflow",
+    "sha": "a50bf035631cc993177a5d93745363433bba71ab"
+  },
+  {
+    "repo": "ueberdosis/tiptap",
+    "sha": "028ed96bf3c8fcba81e20a34b687a1f2dbe290ab"
+  },
+  {
+    "repo": "CopilotKit/CopilotKit",
+    "sha": "af96abbffc747fa35e5f5a0f358cb8fa923d0fc7"
+  },
+  {
+    "repo": "ant-design/ant-design-pro",
+    "sha": "e798bb69c027ceb07e40706f7e1a64625fde33a8"
+  },
+  {
+    "repo": "musistudio/claude-code-router",
+    "sha": "6b6ca0cbc47398fb95d55cf01cc5734d45da1130"
+  },
+  {
+    "repo": "ItzCrazyKns/Vane",
+    "sha": "81b04e803e4b286f5be6b4a937d4d5904542b298"
+  },
+  {
+    "repo": "anywhere-labs/dsh-desktop",
+    "sha": "4cd069b0f709ba7771e8544737d2d4324348884e"
+  },
+  {
+    "repo": "solidjs/solid",
+    "sha": "408c35380adc44ceb0aad7fa011ab8421b040be6"
+  },
+  {
+    "repo": "typeorm/typeorm",
+    "sha": "a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5"
+  },
+  {
+    "repo": "motiondivision/motion",
+    "sha": "9d1c2fb5098b6f3e21da411954164d2df16d1bd6"
+  },
+  {
+    "repo": "meta/astryx",
+    "sha": "67578db66da5d957adb744acb5dafea7c19f4a59"
+  },
+  {
+    "repo": "refinedev/refine",
+    "sha": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467"
+  },
+  {
+    "repo": "alan2207/bulletproof-react",
+    "sha": "9506629ed003a561c6627735480cce4994244bb4"
+  },
+  {
+    "repo": "lerna/lerna",
+    "sha": "28d09c00e46d4a4f02f527e1ecaf241113c03886"
+  },
+  {
+    "repo": "lissy93/web-check",
+    "sha": "e2421fa49ac55b9f6f5fa5695948f66a12f6c85b"
+  },
+  {
+    "repo": "pmndrs/react-three-fiber",
+    "sha": "d23a8b4b6415ba8df3516a37d379c076c5343e28"
+  },
+  {
+    "repo": "garrytan/gbrain",
+    "sha": "59e9321050bc15416c8e3270518147c668175fba"
+  },
+  {
+    "repo": "pear-devs/pear-desktop",
+    "sha": "5ef196ff050c8f034e9323ba6b5a376114114411"
+  },
+  {
+    "repo": "vbenjs/vue-vben-admin",
+    "sha": "a8f810b26111600ae66caf08820bd6daa89f25b0"
+  },
+  {
+    "repo": "Yeachan-Heo/oh-my-codex",
+    "sha": "f9fb1055f5c96bf7f89af75690aa04d97bf9a110"
+  },
+  {
+    "repo": "remix-run/remix",
+    "sha": "7b15743719074c229c815d8d0a6e470237c15956"
+  },
+  {
+    "repo": "honojs/hono",
+    "sha": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6"
+  },
+  {
+    "repo": "mckaywrigley/chatbot-ui",
+    "sha": "81328b61d2a4ab597a7a057be70e785cf756d9f8"
+  },
+  {
+    "repo": "immutable-js/immutable-js",
+    "sha": "46324736b59370ef77c235a89afa5daecf703c55"
+  },
+  {
+    "repo": "floating-ui/floating-ui",
+    "sha": "c3042f1f37d96dfadff1d8894daa31e120d89ed4"
+  },
+  {
+    "repo": "refined-github/refined-github",
+    "sha": "c61920a62a58eff512cf84712baa04f281ea2d1a"
+  }
+]

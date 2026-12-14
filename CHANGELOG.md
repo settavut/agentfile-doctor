@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.5.0 (local preview)
+## [0.5.0](https://github.com/settavut/agentfile-doctor/releases/tag/v0.5.0) · Public beta · 2026-12-14
+
+- Publish the first [npm package](https://www.npmjs.com/package/agentfile-doctor/v/0.5.0) and tagged GitHub Action.
 
 - Configure project ignores, token budgets and per-rule severities with `.agentdoctor.json`.
 - Respect `.gitignore` rules during discovery and `--deep` reference tracing (configurable with `respectGitignore`).

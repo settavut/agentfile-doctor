@@ -1,10 +1,14 @@
 # Roadmap
 
-Agent Doctor ships as local preview releases while the rule set and CLI
-contract settle. This page lists what has shipped, what is next and what is
-intentionally out of scope. Versions are sequencing hints, not dates.
+[v0.5.0](https://github.com/settavut/agentfile-doctor/releases/tag/v0.5.0)
+is the first public beta. Run `npx agentfile-doctor .` with Node.js 22+ or
+use `settavut/agentfile-doctor@v0.5.0` in GitHub Actions.
+Follow [issue #8](https://github.com/settavut/agentfile-doctor/issues/8)
+for current work. Versions indicate the intended order and may change.
 
-## Shipped (local previews)
+## Shipped
+
+Versions through v0.4.0 were local previews.
 
 - **v0.1.0** — Core audit of instructions, package scripts, local references
   and MCP definitions. Scores, token estimates and diagnostics as text or
@@ -26,8 +30,8 @@ intentionally out of scope. Versions are sequencing hints, not dates.
 
 ### `v0.6.0`
 
-- First public npm and GitHub release: install with `npx agentfile-doctor`
-  and use `settavut/agentfile-doctor` as a GitHub Action.
+- Extend the [public benchmark](benchmark/README.md) with regression cases
+  for confirmed gaps in reference detection.
 - Collect community feedback on false positives and missed findings through
   the bug and rule issue templates, and refine rules and agent profiles based
   on real repositories.

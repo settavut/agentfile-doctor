@@ -4,6 +4,11 @@
 <h1 align="center">Agent Doctor</h1>
 <p align="center"><strong>Catch stale instructions before a coding agent follows them.</strong></p>
 <p align="center">
+  <a href="https://www.npmjs.com/package/agentfile-doctor"><img src="https://img.shields.io/npm/v/agentfile-doctor" alt="npm version"></a>
+  <a href="https://github.com/settavut/agentfile-doctor/actions/workflows/ci.yml"><img src="https://github.com/settavut/agentfile-doctor/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16765c" alt="MIT license"></a>
+</p>
+<p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#configure-with-agentdoctorjson">Config</a> ·
   <a href="#explain-any-rule">Explain</a> ·
@@ -14,42 +19,49 @@
   <a href="#check-only-new-findings">Baseline</a> ·
   <a href="#github-actions">GitHub Actions</a> ·
   <a href="#cli">CLI</a> ·
+  <a href="benchmark/README.md">Benchmark</a> ·
+  <a href="https://github.com/settavut/agentfile-doctor/discussions">Discussions</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-Renamed a script but forgot to update `AGENTS.md`? Moved a guide referenced
-from `CLAUDE.md`? Agent Doctor checks your repository against the instructions
-you give coding agents. It also flags differences between MCP configurations
-for the same server.
-
-Run it locally with Node.js 22+. Scans are read-only by default and need no
-API key. On an existing codebase, use a baseline to fail CI only when a change
-introduces a new issue.
-
-![A sample project scores 65 before fixing a stale command and a missing guide, then 100 after both edits](docs/demo.gif)
+Agent Doctor checks instructions for Codex, Claude Code, Cursor, Gemini and
+Copilot. It flags missing scripts, broken links, conflicting instructions
+and differences between MCP configurations. Scans run locally, are read-only
+by default and need no API key.
 
 ## Quick start
 
-From this checkout, install dependencies and try the demo in a temporary directory.
+From your project root with **Node.js 22+**, run
 
 ```sh
-npm ci
-npm run demo
+npx agentfile-doctor .
 ```
 
-The demo builds the CLI, simulates a pull request and removes its sample
-project when finished. It demonstrates baseline comparisons, context inspection, optimization, sync and a stale Make target. To scan a real project, pass its directory.
+If you renamed a test script and left `npm run test:unit` in `AGENTS.md`,
+the report points to the line that still uses the old name. Update the guide
+and run the scan again.
+
+![A sample project scores 65 before fixing a stale command and a missing guide, then 100 after both edits](docs/demo.gif)
 
 ```sh
-node dist/cli.js .
-node dist/cli.js ../my-app --strict
-node dist/cli.js ../my-app --json
+npx agentfile-doctor explain missing-script
+npx agentfile-doctor . --json
+npx agentfile-doctor inspect --agent codex --target .
 ```
 
-To use a local build in another project, run `npm pack` here. Install the
-result in the other project with
-`npm install --save-dev /path/to/agentfile-doctor-0.5.0.tgz`.
-Run `npx --no-install agentfile-doctor .` there.
+Use a [baseline](#check-only-new-findings) to fail CI only on new findings.
+For repeatable builds, run `npm install --save-dev --save-exact agentfile-doctor`
+and commit the lockfile.
+
+To try the demo from a source checkout, run `npm ci` and `npm run demo`.
+The demo builds the CLI and cleans up its temporary sample project.
+Inside the Agent Doctor checkout, use `node dist/cli.js .` after building.
+
+### What we found in 100 TypeScript projects
+
+52 had a non-empty root `AGENTS.md` file. Across 36 guides with checkable
+local references, all 516 occurrences resolved at the pinned commits.
+[Read the study, limitations and reproduction steps](benchmark/README.md).
 
 ## Configure with `.agentdoctor.json`
 
@@ -79,9 +91,9 @@ ignored paths, token budgets and per-rule severities:
 List every rule or inspect why a finding triggers and how to fix it:
 
 ```sh
-node dist/cli.js explain
-node dist/cli.js explain missing-script
-node dist/cli.js explain instruction-conflict --json
+npx agentfile-doctor explain
+npx agentfile-doctor explain missing-script
+npx agentfile-doctor explain instruction-conflict --json
 ```
 
 ## Health score badge
@@ -89,9 +101,9 @@ node dist/cli.js explain instruction-conflict --json
 Generate a local SVG badge, a Shields.io endpoint JSON file or a Markdown snippet from the current audit score:
 
 ```sh
-node dist/cli.js badge . --output badge.svg
-node dist/cli.js badge . --format json --output badge.json
-node dist/cli.js badge . --format markdown
+npx agentfile-doctor badge . --output badge.svg
+npx agentfile-doctor badge . --format json --output badge.json
+npx agentfile-doctor badge . --format markdown
 ```
 
 Use `--force` to update an existing badge file in CI, `--style flat-square` for square corners, or `--label "Agent Health"` to customize the left label.
@@ -99,8 +111,8 @@ Use `--force` to update an existing badge file in CI, `--style flat-square` for 
 ## Scan a workspace
 
 ```sh
-node dist/cli.js workspace ../apps ../web --deep --html report.html
-node dist/cli.js workspace ../apps --json
+npx agentfile-doctor workspace ../apps ../web --deep --html report.html
+npx agentfile-doctor workspace ../apps --json
 ```
 
 Pass one or more project roots or parent directories. With no arguments,
@@ -121,8 +133,8 @@ even if findings cause exit code 1. `--strict` also fails on warnings.
 ## Trace additional reading
 
 ```sh
-node dist/cli.js inspect --agent codex --target src --deep
-node dist/cli.js . --deep --json
+npx agentfile-doctor inspect --agent codex --target src --deep
+npx agentfile-doctor . --deep --json
 ```
 
 Add `--deep` to audit, workspace, inspect or optimize. Each report keeps
@@ -142,9 +154,9 @@ without linting additional documents or adding them to an agent's score.
 ## Generate a project guide
 
 ```sh
-node dist/cli.js generate ../my-app
-node dist/cli.js generate ../my-app --json
-node dist/cli.js generate ../my-app --write
+npx agentfile-doctor generate ../my-app
+npx agentfile-doctor generate ../my-app --json
+npx agentfile-doctor generate ../my-app --write
 ```
 
 Preview the guide first. `--write` creates a new root `AGENTS.md` exclusively.
@@ -180,9 +192,9 @@ and [package selection](https://doc.rust-lang.org/cargo/commands/cargo-check.htm
 ## Inspect an agent's project context
 
 ```sh
-node dist/cli.js inspect --agent codex --target src/cli.ts
-node dist/cli.js inspect ../my-app --agent claude --target . --json
-node dist/cli.js optimize --agent codex --target src
+npx agentfile-doctor inspect --agent codex --target src/cli.ts
+npx agentfile-doctor inspect ../my-app --agent claude --target . --json
+npx agentfile-doctor optimize --agent codex --target src
 ```
 
 The directory argument is the project root. Pass an existing file or directory
@@ -231,9 +243,9 @@ Strict mode fails on duplicates and warnings. JSON includes `selected`,
 ## Sync shared instructions
 
 ```sh
-node dist/cli.js sync
-node dist/cli.js sync --agent gemini --write
-node dist/cli.js sync --agent gemini --check
+npx agentfile-doctor sync
+npx agentfile-doctor sync --agent gemini --write
+npx agentfile-doctor sync --agent gemini --check
 ```
 
 Start with a handwritten `AGENTS.md`, or pass `--source team.md` to use another
@@ -289,9 +301,9 @@ Suppose your repository has two errors and one warning. You want to review a
 new pull request without requiring the contributor to fix all three.
 
 ```sh
-node dist/cli.js . --save-baseline before.json
+npx agentfile-doctor . --save-baseline before.json
 # Edit the project, then compare it with the original scan.
-node dist/cli.js . --baseline before.json --strict
+npx agentfile-doctor . --baseline before.json --strict
 ```
 
 If the change fixes two issues, keeps one and adds a broken link, you see
@@ -315,14 +327,28 @@ Only new errors affect the exit code, plus new warnings under `--strict`.
 
 ## GitHub Actions
 
-Use the composite action defined in [`action.yml`](action.yml) once published:
+Save this workflow as `.github/workflows/agent-doctor.yml` to check pull
+requests with the [released action](https://github.com/settavut/agentfile-doctor/releases/tag/v0.5.0).
 
 ```yaml
-- uses: settavut/agentfile-doctor@v1
-  with:
-    strict: true
-    baseline: before.json
+name: Agent Doctor
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: settavut/agentfile-doctor@v0.5.0
+        with:
+          strict: true
 ```
+
+Add `baseline: before.json` under `with` if your repository includes a
+reviewed baseline.
 
 Available inputs include `path`, `strict`, `deep`, `baseline`, `max-tokens`, `github-annotations` and `node-version`. The action exposes `score`, `errors`, `warnings` and `exit-code` outputs and emits inline annotations on pull requests.
 
@@ -392,6 +418,9 @@ Reports include file paths, referenced names, script names and MCP server
 names. MCP definition values are omitted. Check reports before sharing.
 
 ## Contributing
+
+Browse the [public beta roadmap](https://github.com/settavut/agentfile-doctor/issues/8)
+or pick a [good first issue](https://github.com/settavut/agentfile-doctor/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 Run `npm run check` in this repository for tests, formatting and a strict
 self-scan. See [contribution notes](CONTRIBUTING.md), [roadmap](ROADMAP.md),
