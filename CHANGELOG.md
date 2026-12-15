@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/settavut/agentfile-doctor/releases/tag/v0.5.1) · 2026-12-16
+
+- Warn with `ancestor-script` instead of a hard `missing-script` error when a nested guide references a script defined in a compatible ancestor `package.json` (closes #9, suggested by `@hyunki-bridge`).
+- Resolve explicit directory flags (`pnpm -C`/`--dir`, `npm --prefix`, `yarn --cwd`, `bun --cwd`), parent `cd ../..` lines in shell blocks, and workspace selectors (`--filter`, `-w`/`--workspace`, `yarn workspace`) before looking up `package.json`.
+- Recognize bare `pnpm`/`yarn`/`bun` scripts (such as `pnpm test:e2e`) without flagging built-in CLI subcommands.
+- Document `ancestor-script` in `explain` and `.agentdoctor.json` rule validation.
+
 ## [0.5.0](https://github.com/settavut/agentfile-doctor/releases/tag/v0.5.0) · Public beta · 2026-12-14
 
 - Publish the first [npm package](https://www.npmjs.com/package/agentfile-doctor/v/0.5.0) and tagged GitHub Action.

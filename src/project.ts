@@ -17,7 +17,17 @@ export type Finding = {
 };
 export type Add = (finding: Finding) => void;
 export type Source = { file: string; scope: string; text: string };
-export type Manifest = { scripts: Set<string>; manager?: string };
+export type Manifest = {
+  scripts: Set<string>;
+  manager?: string;
+  name?: string;
+  hasWorkspaces?: boolean;
+};
+export type AncestorManifest = {
+  dir: string;
+  manifest: Manifest;
+  isWorkspaceRoot: boolean;
+};
 export const managers = ["npm", "pnpm", "yarn", "bun"];
 
 export const skip = new Set([
@@ -97,6 +107,7 @@ export function inventory(
   const pythonTests = new Set<string>();
   const packages = new Map<string, Manifest | null>();
   const lockfiles = new Map<string, Set<string>>();
+  const workspaceRoots = new Set<string>();
   const read = (file: string) => {
     const absolute = join(root, file);
     if (statSync(absolute).size > 1024 * 1024) {
@@ -141,6 +152,7 @@ export function inventory(
         set.add(lock);
         lockfiles.set(directory, set);
       }
+      if (name === "pnpm-workspace.yaml") workspaceRoots.add(directory);
       if (name === "package.json") {
         const text = read(file);
         packages.set(directory, null);
@@ -153,9 +165,19 @@ export function inventory(
           )
             throw new Error();
           const manager = String(data.packageManager ?? "").split("@")[0]!;
+          const pkgName =
+            typeof data.name === "string" && data.name.trim()
+              ? data.name.trim()
+              : undefined;
+          const hasWorkspaces =
+            Array.isArray(data.workspaces) ||
+            (isObject(data.workspaces) &&
+              Array.isArray(data.workspaces.packages));
           packages.set(directory, {
             scripts: new Set(Object.keys(data.scripts ?? {})),
             manager: managers.includes(manager) ? manager : undefined,
+            name: pkgName,
+            hasWorkspaces,
           });
         } catch {
           add({
@@ -182,26 +204,79 @@ export function inventory(
   visit(".");
   function context(scope: string) {
     let manifest: Manifest | null | undefined;
+    let manifestDir: string | undefined;
     let manager: string | undefined;
+    const ancestors: AncestorManifest[] = [];
     let directory = scope;
     while (true) {
       const current = packages.get(directory);
-      if (manifest === undefined) manifest = current;
+      if (manifest === undefined) {
+        if (current !== undefined) {
+          manifest = current;
+          manifestDir = directory;
+        }
+      } else if (current) {
+        ancestors.push({
+          dir: directory,
+          manifest: current,
+          isWorkspaceRoot: Boolean(
+            current.hasWorkspaces || workspaceRoots.has(directory),
+          ),
+        });
+      }
       const set = lockfiles.get(directory);
       manager ??=
         current?.manager ?? (set?.size === 1 ? [...set][0] : undefined);
       if (directory === ".") break;
       directory = posix.dirname(directory);
     }
-    return { manifest, manager };
+    return { manifest, manifestDir, manager, ancestors };
   }
-  return { root, docs, mcp, context, files, pythonTests, matcher };
+  function packageBySelector(selector: string) {
+    const clean = selector
+      .replace(/\\/g, "/")
+      .replace(/^\.\//, "")
+      .replace(/\/+$/, "");
+    if (clean) {
+      const direct = packages.get(clean);
+      if (direct) return { dir: clean, manifest: direct };
+    }
+    const byName: { dir: string; manifest: Manifest }[] = [];
+    const byBase: { dir: string; manifest: Manifest }[] = [];
+    for (const [dir, m] of packages) {
+      if (!m) continue;
+      if (m.name === selector) byName.push({ dir, manifest: m });
+      else if (dir !== "." && posix.basename(dir) === clean)
+        byBase.push({ dir, manifest: m });
+    }
+    if (byName.length === 1) return byName[0];
+    if (byName.length === 0 && byBase.length === 1) return byBase[0];
+    return undefined;
+  }
+  function hasAnyScript(script: string) {
+    for (const m of packages.values()) {
+      if (m?.scripts.has(script)) return true;
+    }
+    return false;
+  }
+  return {
+    root,
+    docs,
+    mcp,
+    context,
+    packageBySelector,
+    hasAnyScript,
+    files,
+    pythonTests,
+    matcher,
+  };
 }
 export type Project = ReturnType<typeof inventory>;
 
 // Resolve one component at a time so links never cause probes outside the tree.
 export function localPath(root: string, target: string) {
   const path = relative(root, target);
+  if (!path) return "ok";
   if (isAbsolute(path) || path === ".." || path.startsWith(".." + sep))
     return "outside";
   let current = root;

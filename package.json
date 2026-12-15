@@ -1,6 +1,6 @@
 {
   "name": "agentfile-doctor",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Check coding agent instructions against real project scripts, links and MCP configurations.",
   "type": "module",
   "license": "MIT",

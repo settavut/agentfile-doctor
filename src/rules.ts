@@ -105,6 +105,17 @@ export const rules: readonly RuleInfo[] = [
     fix: "Add the script to package.json, or update the instruction to an existing script.",
   },
   {
+    id: "ancestor-script",
+    defaultSeverity: "warning",
+    category: "commands",
+    summary:
+      "A documented script is missing from the nearest package.json, but exists in an ancestor manifest.",
+    why: "In a monorepo, nested guides often mention root-orchestrated scripts without stating the working directory. Running the command inside the package directory fails even though the script exists at the repository root.",
+    example:
+      "packages/web/AGENTS.md says `pnpm test:e2e`, which is defined in root package.json rather than packages/web/package.json.",
+    fix: "Pass an explicit directory flag such as `pnpm -C ../.. test:e2e`, run `cd ../..` in a shell block, or override `ancestor-script` in .agentdoctor.json.",
+  },
+  {
     id: "missing-command-path",
     defaultSeverity: "warning",
     category: "commands",
