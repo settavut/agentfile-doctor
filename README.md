@@ -2,6 +2,7 @@
   <img src="docs/agent-doctor.png" alt="Agent Doctor terminal stethoscope" width="104" height="104">
 </p>
 <h1 align="center">Agent Doctor</h1>
+<p align="center"><strong>English</strong> · <a href="https://github.com/settavut/agentfile-doctor/blob/main/README.zh-CN.md">简体中文</a> · <a href="https://github.com/settavut/agentfile-doctor/blob/main/README.th.md">ภาษาไทย</a></p>
 <p align="center"><strong>Catch stale instructions before a coding agent follows them.</strong></p>
 <p align="center">
   <a href="https://www.npmjs.com/package/agentfile-doctor"><img src="https://img.shields.io/npm/v/agentfile-doctor" alt="npm version"></a>
@@ -339,7 +340,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: settavut/agentfile-doctor@v0.5.0
