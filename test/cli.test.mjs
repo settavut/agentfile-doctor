@@ -12,7 +12,14 @@ function run(...args) {
   );
 }
 test("help, version and usage errors", () => {
-  assert.match(run("-h").stdout, /--max-tokens/);
+  for (const flag of ["-h", "--help"]) {
+    const help = run(flag);
+    assert.equal(help.status, 0);
+    assert.match(help.stdout, /--max-tokens/);
+    assert.match(help.stdout, /^Examples$/m);
+    assert.match(help.stdout, /^ +agentfile-doctor \.$/m);
+    assert.match(help.stdout, /^ +agentfile-doctor explain missing-script$/m);
+  }
   assert.match(run("--version").stdout, /^\d+\.\d+\.\d+/);
   for (const args of [
     ["--bad"],

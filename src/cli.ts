@@ -41,6 +41,11 @@ Audit options
   -h, --help         Show usage
   -v, --version      Show version
 
+Examples
+
+  agentfile-doctor .
+  agentfile-doctor explain missing-script
+
 Exit codes  0 passed or saved  ·  1 failed checks  ·  2 usage or filesystem error`;
 
 function count(n: number, noun: string) {
